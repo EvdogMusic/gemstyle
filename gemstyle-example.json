@@ -1,0 +1,44 @@
+{
+  "default": {
+    "light-back-color": "#FCA",
+    "light-font-color": "#221",
+    "dark-back-color": "#030",
+    "dark-font-color": "#CEF",
+    "family": "sans-serif",
+    "line-spacing": 1.25,
+    "saturation": 1.1,
+    "scroll-behavior": "smooth",
+    "load-effect": "fade-in",
+    "scroll-snap": "proximity",
+    "sticky": "last-heading",
+    "collapsible": "passive"
+  },
+  "#": {
+    "light-font-color": "#731",
+    "dark-font-color": "#EB8",
+    "weight": "bold",
+    "align": "center"
+  },
+  "##": {
+    "light-font-color": "#842",
+    "dark-font-color": "#DA7",
+    "weight": "bold",
+    "align": "center"
+  },
+  "###": {
+    "light-font-color": "#642",
+    "dark-font-color": "#C96",
+    "slant": "italic"
+  },
+  ">": {
+    "light-font-color": "#554B",
+    "dark-font-color": "#A98B",
+    "slant": "italic",
+    "align": "center"
+  },
+  "=>": {
+    "light-font-color": "#159",
+    "dark-font-color": "#6CF",
+    "slant": "italic"
+  }
+}
