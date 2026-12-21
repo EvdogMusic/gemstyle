@@ -23,15 +23,17 @@ To be compliant with this specification, software which parses Gemstyle document
 
 ## Style lines
 
-A style line begins with the tilde character "~". The remainder of the line consists of, in order:
+A style line begins with the tilde character `~`. The remainder of the line consists of, in order:
 
 1. An optional Gemtext tag (one of: `#`, `##`, `###`, `*`, `>`, `=>`)
 2. A key from the fixed vocabulary, terminated by `:`
 3. A value from the key's fixed vocabulary
 
-Any amount of whitespace may appear between these components; the parser MUST ignore all whitespace. Best practice is a single space between each component.
-No functions, commas, semicolons, or curly brackets are permitted.
-Duplicate tag-key combinations: the last-read value takes precedence.
+Any amount of whitespace may appear between these components; the parser MUST ignore all whitespace. Best practice is a single space between each component. No functions, commas, semicolons, or curly brackets are permitted.
+
+Any style line that begins with `~` but does not follow the above sequence is considered an invalid style line and MUST be ignored by the parser.
+
+In cases where there exist multiple lines with the same tag-key combination (including untagged) in a `.gmi.style` file, the last-read value takes precedence.
 
 ## Comment lines
 
@@ -289,15 +291,15 @@ There is no nesting: `capsule-folder.gmi.style` does not affect `.gmi` files ins
 For a file at `[folder]/[file].gmi`, the client:
 
 1. Fetches `[file].gmi` (as normal).
-2. If the response is "20", it MAY issue a request for `[file].gmi.style`.
-  - If the response is "20", it renders `[file].gmi` using the styling of `[file].gmi.style`.
-3. If the response is "4x" or "5x", it MAY issue a request for `[folder].gmi.style` (or `root.gmi.style` if `[file].gmi` is in the root folder).
-  - If the response is "20", it renders `[file].gmi` using the styling of `[folder].gmi.style`.
-4. If the response is "4x" or "5x", the client renders `[file].gmi` without styling.
+2. If the response is `20`, it MAY issue a request for `[file].gmi.style`.
+  - If the response is `20`, it renders `[file].gmi` using the styling of `[file].gmi.style`.
+3. If the response is `4x` or `5x`, it MAY issue a request for `[folder].gmi.style` (or `root.gmi.style` if `[file].gmi` is in the root folder).
+  - If the response is `20`, it renders `[file].gmi` using the styling of `[folder].gmi.style`.
+4. If the response is `4x` or `5x`, the client renders `[file].gmi` without styling.
 
 ## Server-assisted discovery
 
-A Gemstyle-aware server MAY include a style parameter in its initial "20" response META header to avoid extra round-trips:
+A Gemstyle-aware server MAY include a style parameter in its initial `20` response META header to avoid extra round-trips:
 
 - `20 text/gemini; charset=utf-8; style=[file-or-folder].gmi.style\r\n` instructs the client to fetch that specific file directly.
 - `20 text/gemini; charset=utf-8; style=none\r\n` tells the client that no Gemstyle applies; the client MUST NOT send follow-up requests.
@@ -305,7 +307,7 @@ A Gemstyle-aware server MAY include a style parameter in its initial "20" respon
 If the server does not send a style parameter and the client issues a speculative request for a .gmi.style file that does not exist:
 
 - `51 No Gemstyle\r\n` indicates that neither [file].gmi.style nor [folder].gmi.style exist for [file].gmi.
-- `51 Not Found\r\n`, or any other "51" response, indicates the requested file does not exist.
+- `51 Not Found\r\n`, or any other `51` response, indicates the requested file does not exist.
 
 ## GUI clients with algorithmic theming
 
