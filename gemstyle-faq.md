@@ -4,7 +4,7 @@
 See ['## What Gemstyle is not'](gemstyle-guide.md#What-Gemstyle-is-not) in the Gemstyle guide
 
 ## Doesn't this violate the user autonomy principle? / What about accessibility (dyslexia fonts, contrast, etc.)?
-Gemstyle never overrides a client's accessibility settings. The client can ignore the author's styling, and the user can disable/override it in the client's settings. If a user has set a dyslexia-friendly font, '~ family: serif' is ignored.
+Gemstyle never overrides a client's accessibility settings. The client can ignore the author's styling, and the user can disable/override it in the client's settings. If a user has set a dyslexia-friendly font, `~ family: serif` is ignored.
 
 The option being made available to the user increases user autonomy.
 
@@ -30,7 +30,7 @@ If a client can't find a `.gmi.style`, it renders an unstyled `.gmi`. If the `.g
 ## What MIME type does `.gmi.style` use?
 Ideally, servers should serve `.gmi.style` files as text/gemstyle. However, because many static servers and hosting platforms default unknown extensions to text/plain, clients should also accept .gmi.style files as text/plain.
 
-## Do '~ direction: top-bottom' and '~ direction: bottom-top' mean vertical writing (e.g. Tategaki, Tagbanwa)?
+## Do `~ direction: top-bottom` and `~ direction: bottom-top` mean vertical writing (e.g. Tategaki, Tagbanwa)?
 Yes.
 
 ## Why only 3- and 4-character hex codes?
@@ -60,7 +60,7 @@ Gemstyle isn't for you: it's for those who believe it should. Either use a clien
 ## I believe that Gemini should be styled. What can I do?
 Here's my recommendations:
 * add some `.gmi.style` files to your own capsule/site, and
-* ask your client to support the format, in whole or in part
+* ask your client's developers to support the format, in whole or in part
 
 ## Links
 - [The Gemstyle guide](gemstyle-guide)
