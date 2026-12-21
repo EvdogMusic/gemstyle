@@ -1,0 +1,100 @@
+html {
+  filter: saturate(1.1);
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+body {
+  background-color: #FBF;
+  color: #221;
+  font-family: sans-serif;
+  line-height: 1.25;
+  animation: gemstyle-fade-in 0.4s ease-out;
+}
+
+h1 {
+  color: #731;
+  font-weight: bold;
+  text-align: center;
+  scroll-snap-align: start;
+  position: sticky;
+  background-color: #FBF; /* matches light-back-color */
+  padding: 0 0 2lh;
+  top: 0;
+}
+
+h2 {
+  color: #842;
+  font-weight: bold;
+  text-align: center;
+  scroll-snap-align: start;
+  position: sticky;
+  background-color: #FBF; /* matches light-back-color */
+  padding: 0 0 2lh;
+  top: 2.5lh;
+}
+
+h3 {
+  color: #642;
+  font-style: italic;
+  scroll-snap-align: start;
+  position: sticky;
+  background-color: #FBF; /* matches light-back-color */
+  padding: 0 0 2lh;
+  top: 5lh;
+}
+
+@media (prefers-color-scheme: dark) {
+  h1, h2, h3 {
+    background-color: #181; /* matches dark-back-color */
+  }
+}
+
+blockquote {
+  color: #554B;
+  font-style: italic;
+  text-align: center;
+}
+
+a {
+  color: #159;
+  font-style: italic;
+}
+
+pre {
+  font-family: monospace;
+  text-align: left;
+  direction: ltr;
+}
+
+@keyframes gemstyle-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #181;
+    color: #EDD;
+  }
+
+  h1 {
+    color: #EB8;
+  }
+
+  h2 {
+    color: #DA7;
+  }
+
+  h3 {
+    color: #C96;
+  }
+
+  blockquote {
+    color: #A98B;
+  }
+
+  a {
+    color: #6CF;
+  }
+}
