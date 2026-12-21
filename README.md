@@ -197,7 +197,7 @@ For root-level folder-based Gemstyle files, use `root.gmi.style`
 There's no nesting function, so `capsule-folder.gmi.style` in the above example does not affect the `.gmi` files inside `gemlog/`. Because Gemstyle files are generally 200-800 bytes (and is unlikely to ever be more than 2kB in practice), and capsules tend to have flatter directory trees than websites and gopherholes, it's recommended you make a copy of your `.gmi.style` inside your subfolders and rename it to `[subfolder].gmi.style`. This property structurally prevents capsule hosts (e.g., smol.pub, midnight.pub, flounder.online) from imposing platform-wide styling on their users.
 
 ## Licencing
-* The reference parser and example Gemstyle files are released under a BSD 3-Clause license.
+* The reference parser and example files are released under a BSD 3-Clause license.
 * The specification and documentation files are released under a CC BY 4.0 license.
 
 ## Links
