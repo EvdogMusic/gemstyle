@@ -22,9 +22,9 @@ The design goals are similar to gemtext: a format you can learn in a few minutes
 
 Gemstyle is not:
 * part of the gemtext spec. This is a community proposal, not a protocol extension.
-* a subset of CSS. There are only 18 properties (excluding version:), 7 simple selectors and 2 levels of specificity (tagged/untagged). It has no media queries, @rules, conditionals, nesting, or id/class tags to differentiate instances of the same element: this is by design.
+* a subset of CSS. There are only 18 properties (excluding `version:`), 7 simple selectors and 2 levels of specificity (tagged/untagged). It has no media queries, @rules, conditionals, nesting, or id/class tags to differentiate instances of the same element: this is by design.
 * a layout language. You can't position elements, set margins, define grids, rearrange elements based in screen width, etc. Some of the experimental keys approach it, but that's not what it's built for.
-* mandatory. Adoption is per-client, per-author, opt-in on both sides. A capsule that ships no Gemstyle is valid; a client that ignores Gemstyle, in whole or part, is compliant; a user that disables Gemstyle will not have a broken page.
+* mandatory. Adoption is per-client, per-author, **opt-in on both sides**. A capsule that ships no Gemstyle is valid; a client that ignores Gemstyle, in whole or part, is compliant; a user that disables Gemstyle will not have a broken page.
 
 Further questions are answered on the [FAQ page](gemstyle-faq.md).
 
@@ -160,7 +160,7 @@ Untagged keys apply to all elements, unless overridden by a tagged key for that 
 The exception is the preformatted text tag, which always remains unstyled.
 
 ## Example
-Example of a valid, but poor practice, `.gmi.style` file
+Example of a valid, but poor practice, `.gmi.style` file:
 ``` 
 ~ family:serif
 ~light-back-color:#FB0
