@@ -4,21 +4,30 @@ html {
   scroll-snap-type: y proximity;
 }
 
+/* inherited by other elements unless otherwise specified */
 body {
-  background-color: #FBF;
+  background-color: #FCA;
   color: #221;
   font-family: sans-serif;
   line-height: 1.25;
-  animation: gemstyle-fade-in 0.4s ease-out;
+  /* ~ load-effect: fade-in */
+  animation: fade-in 0.4s ease-out;
 }
 
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 'position:', 'padding:', and 'top:' in h1, h2, and h3
+combine to achieve '~ sticky: all-headers'. CSS can't do
+'~ sticky: last-heading'. */
 h1 {
   color: #731;
   font-weight: bold;
   text-align: center;
   scroll-snap-align: start;
   position: sticky;
-  background-color: #FBF; /* matches light-back-color */
   padding: 0 0 2lh;
   top: 0;
 }
@@ -28,8 +37,7 @@ h2 {
   font-weight: bold;
   text-align: center;
   scroll-snap-align: start;
-  position: sticky;
-  background-color: #FBF; /* matches light-back-color */
+  position: sticky; 
   padding: 0 0 2lh;
   top: 2.5lh;
 }
@@ -39,15 +47,8 @@ h3 {
   font-style: italic;
   scroll-snap-align: start;
   position: sticky;
-  background-color: #FBF; /* matches light-back-color */
   padding: 0 0 2lh;
   top: 5lh;
-}
-
-@media (prefers-color-scheme: dark) {
-  h1, h2, h3 {
-    background-color: #181; /* matches dark-back-color */
-  }
 }
 
 blockquote {
@@ -62,20 +63,16 @@ a {
 }
 
 pre {
+  /* preformatted blocks remain unstyled */
   font-family: monospace;
   text-align: left;
   direction: ltr;
 }
 
-@keyframes gemstyle-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
 @media (prefers-color-scheme: dark) {
   body {
-    background-color: #181;
-    color: #EDD;
+    background-color: #030;
+    color: #CEF;
   }
 
   h1 {
@@ -98,3 +95,6 @@ pre {
     color: #6CF;
   }
 }
+
+/* '~ collapsible:' key is ignored, as it would require adding
+'<details>'/'<summary>' to the underlying HTML. */
