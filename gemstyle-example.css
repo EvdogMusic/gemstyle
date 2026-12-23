@@ -6,10 +6,11 @@ html {
 
 /* inherited by other elements unless otherwise specified */
 body {
-  background-color: #FCA;
+  background-color: #7C5;
   color: #221;
   font-family: sans-serif;
   line-height: 1.25;
+  text-align: center;
   /* ~ load-effect: fade-in */
   animation: fade-in 0.4s ease-out;
 }
@@ -19,42 +20,38 @@ body {
   to { opacity: 1; }
 }
 
-/* 'position:', 'padding:', and 'top:' in h1, h2, and h3
-combine to achieve '~ sticky: all-headers'. CSS can't do
-'~ sticky: last-heading'. */
-h1 {
-  color: #731;
-  font-weight: bold;
-  text-align: center;
-  scroll-snap-align: start;
+/* 'background-color:' 'position:', 'padding:', and 'top:' in
+h1, h2, and h3 combine to achieve a makeshift '~ sticky:
+all-headers'. CSS can't really do '~ sticky: last-heading'. */
+h1, h2, h3 {
+  background-color: #7C5;
   position: sticky;
   padding: 0 0 2lh;
+  /* '~ scroll-snap: proximity' */
+  scroll-snap-align: start;
+}
+
+h1 {
+  color: #842;
+  font-weight: bold;
   top: 0;
 }
 
 h2 {
-  color: #842;
+  color: #642;
   font-weight: bold;
-  text-align: center;
-  scroll-snap-align: start;
-  position: sticky; 
-  padding: 0 0 2lh;
   top: 2.5lh;
 }
 
 h3 {
-  color: #642;
+  color: #531;
   font-style: italic;
-  scroll-snap-align: start;
-  position: sticky;
-  padding: 0 0 2lh;
   top: 5lh;
 }
 
 blockquote {
   color: #554B;
   font-style: italic;
-  text-align: center;
 }
 
 a {
@@ -64,6 +61,8 @@ a {
 
 pre {
   /* preformatted blocks remain unstyled */
+  background-color: #CEF;
+  color: #030;
   font-family: monospace;
   text-align: left;
   direction: ltr;
@@ -73,6 +72,10 @@ pre {
   body {
     background-color: #030;
     color: #CEF;
+  }
+
+  h1, h2, h3 {
+    background-color: #030;
   }
 
   h1 {
@@ -94,7 +97,12 @@ pre {
   a {
     color: #6CF;
   }
+
+  pre {
+  background-color: #030;
+  color: #CEF;
+  }
 }
 
-/* '~ collapsible:' key is ignored, as it would require adding
+/* '~ collapsible:' is ignored, as it would require adding
 '<details>'/'<summary>' to the underlying HTML. */

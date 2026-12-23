@@ -1,9 +1,9 @@
 Light Mode
-~ light-back-color: #FCA
+~ light-back-color: #7C5
 ~ light-font-color: #221
-~ # light-font-color: #731
-~ ## light-font-color: #842
-~ ### light-font-color: #642
+~ # light-font-color: #842
+~ ## light-font-color: #642
+~ ### light-font-color: #531
 ~ > light-font-color: #554B
 ~ => light-font-color: #159
 
@@ -26,9 +26,7 @@ Font
 ~ line-spacing: 1.25
 
 Text
-~ # align: center
-~ ## align: center
-~ > align: center
+~ align: center
 
 GUI
 ~ saturation: 1.1
