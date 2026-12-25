@@ -1,0 +1,38 @@
+Light Mode
+~ light-back-color: #7C5
+~ light-font-color: #221
+~ # light-font-color: #842
+~ ## light-font-color: #642
+~ ### light-font-color: #531
+~ > light-font-color: #554B
+~ => light-font-color: #159
+
+Dark Mode
+~ dark-back-color: #030
+~ dark-font-color: #CEF
+~ # dark-font-color: #EB8
+~ ## dark-font-color: #DA7
+~ ### dark-font-color: #C96
+~ > dark-font-color: #A98B
+~ => dark-font-color: #6CF
+
+Font
+~ family: sans-serif
+~ # weight: bold
+~ ## weight: bold
+~ ### slant: italic
+~ > slant: italic
+~ => slant: italic
+~ line-spacing: 1.25
+
+Text
+~ align: center
+~ * align: left
+
+GUI
+~ saturation: 1.1
+~ scroll-behavior: smooth
+~ load-effect: fade-in
+~ scroll-snap: proximity
+~ sticky: last-heading
+~ collapsible: passive

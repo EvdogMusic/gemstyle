@@ -38,5 +38,8 @@
     "light-font-color": "#159",
     "dark-font-color": "#6CF",
     "slant": "italic"
+  },
+  "*": {
+    "align": "left"
   }
 }

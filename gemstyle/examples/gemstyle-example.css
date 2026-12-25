@@ -1,3 +1,7 @@
+/* Gemstyle does not translate 1:1 with CSS due to it being
+suggestions, not instructions. This file is just one possible
+interpretation of gemstyle2css conversion */
+
 html {
   filter: saturate(1.1);
   scroll-behavior: smooth;

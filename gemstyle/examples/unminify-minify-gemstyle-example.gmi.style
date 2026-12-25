@@ -1,4 +1,3 @@
-Light Mode
 ~ light-back-color: #7C5
 ~ light-font-color: #221
 ~ # light-font-color: #842
@@ -6,8 +5,6 @@ Light Mode
 ~ ### light-font-color: #531
 ~ > light-font-color: #554B
 ~ => light-font-color: #159
-
-Dark Mode
 ~ dark-back-color: #030
 ~ dark-font-color: #CEF
 ~ # dark-font-color: #EB8
@@ -15,8 +12,6 @@ Dark Mode
 ~ ### dark-font-color: #C96
 ~ > dark-font-color: #A98B
 ~ => dark-font-color: #6CF
-
-Font
 ~ family: sans-serif
 ~ # weight: bold
 ~ ## weight: bold
@@ -24,11 +19,8 @@ Font
 ~ > slant: italic
 ~ => slant: italic
 ~ line-spacing: 1.25
-
-Text
 ~ align: center
-
-GUI
+~ * align: left
 ~ saturation: 1.1
 ~ scroll-behavior: smooth
 ~ load-effect: fade-in

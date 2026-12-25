@@ -1,3 +1,4 @@
+from gemstyle_minifyunminify import unminify
 from os import path
 from re import fullmatch
 import sys
@@ -7,7 +8,9 @@ MAX_BYTES = 8192
 TAGS = ("###", "##", "#", "=>", ">", "*")
 
 RULES = {
-    # key: (type, allowed_tags, allowed_values_or_bounds); 'set()' means "does not accept tags"
+    # "key": ("type", allowed_tags, allowed-values-or-bounds); 'set()' means "does not accept tags"
+    # Version key
+    "gemstyle": ("semver", set(), None),
     # Standard keys
     "light-back-color": ("hex", set(), None),
     "dark-back-color": ("hex", set(), None),
@@ -28,9 +31,11 @@ RULES = {
     "scroll-snap": ("enum", set(), {"none", "proximity"}),
     "sticky": ("enum", set(), {"none", "last-heading", "all-headers"}),
     "collapsible": ("enum", {"#", "##", "###"}, {"none", "passive", "active"}),
-    # Version key
-    "version": ("semver", set(), None),
 }
+
+def is_minified(text: str) -> bool:
+    """Checks if the input gemstyle has been minified"""
+    return text.strip().startswith("~") and ";" in text
 
 def parse_gemstyle_file(filepath: str) -> dict[str, dict[str, str | float]]:
     """Reads a .gmi.style file and returns a nested dict: {tag: {key: value}}"""
@@ -41,63 +46,63 @@ def parse_gemstyle_file(filepath: str) -> dict[str, dict[str, str | float]]:
         if path.getsize(filepath) > MAX_BYTES:
             print("File larger than 8kB. Are you sure you selected a gemstyle file?", file=sys.stderr)
             return result
-    except OSError:
-        print("No file selected", file=sys.stderr)
-        return result
-
-    try:
-        with open(filepath, encoding="utf-8", errors="replace") as f:
-            for line in f:
-                line = line.strip()
-                # Style line acceptance filter. Real style lines won't be > len(28); buffer for future-proofing.
-                if not line.startswith("~") or ":" not in line or len(line) > 64:
-                    continue
-
-                key, val = (part.strip() for part in line[1:].split(":", 1))
-
-                # Match optional tag (longest first)
-                tag = "default"
-                for t in TAGS:
-                    if key.startswith(t):
-                        tag = t
-                        key = key[len(t):].strip()
-                        break
-
-                # Rejects any non-valid key
-                if key not in RULES:
-                    continue
-
-                # Rejects any non-valid tag
-                kind, allowed_tags, constraint = RULES[key]
-                if tag != "default" and tag not in allowed_tags:
-                    continue
-
-                # Validates and normalises the key's value
-                if kind == "hex" and fullmatch(r"#[0-9a-fA-F]{3,4}", val):
-                    parsed_val = val.upper()
-                elif kind == "float":
-                    try:
-                        num = float(val)
-                        if not (constraint[0] <= num <= constraint[1]):
-                            continue
-                        num = round(num, 2)
-                        parsed_val = num
-                    except ValueError:
-                        continue
-                elif kind == "enum" and val in constraint:
-                    parsed_val = val
-                elif kind == "semver" and fullmatch(r"\d+\.\d+\.\d+", val):
-                    parsed_val = val
-                else:
-                    continue
-
-                result.setdefault(tag, {})[key] = parsed_val
-
-        return result
-
+        # To check if it's minified
+        with open(filepath, encoding="utf-8", errors="replace") as input_file:
+            text = input_file.read()
     except OSError:
         print(f"Can't read {filepath}", file=sys.stderr)
         return result
+
+    if is_minified(text):
+        text = unminify(text)
+
+    for line in text.splitlines():
+        line = line.strip()
+        # Style line acceptance filter. Real style lines won't be > len(28); buffer for future-proofing.
+        if not line.startswith("~") or ":" not in line or len(line) > 64:
+            continue
+
+        key, val = (part.strip() for part in line[1:].split(":", 1))
+
+        # Match optional tag (longest first)
+        tag = "default"
+        for t in TAGS:
+            if key.startswith(t):
+                tag = t
+                key = key[len(t):].strip()
+                break
+
+        # Rejects any non-valid key
+        if key not in RULES:
+            continue
+
+        # Rejects any non-valid tag
+        kind, allowed_tags, constraint = RULES[key]
+        if tag != "default" and tag not in allowed_tags:
+            continue
+
+        # Validates and normalises the key's value
+        if kind == "hex" and fullmatch(r"#[0-9a-fA-F]{3,4}", val):
+            parsed_val = val.upper()
+        elif kind == "float":
+            try:
+                num = float(val)
+                if not (constraint[0] <= num <= constraint[1]):
+                    continue
+                num = round(num, 2)
+                parsed_val = num
+            except ValueError:
+                continue
+        elif kind == "enum" and val in constraint:
+            parsed_val = val
+        elif kind == "semver" and fullmatch(r"\d+\.\d+(\.\d+)?", val):
+            parsed_val = ".".join(val.split(".")[:2])
+        else:
+            continue
+
+        result.setdefault(tag, {})[key] = parsed_val
+
+    return result
 
 if __name__ == "__main__":
     # Error message if user forgets to input a gemstyle file
