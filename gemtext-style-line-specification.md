@@ -19,7 +19,7 @@ The Gemtext Style line is specified here in its so-called "canonical form".
 Clients implementing the reading of the Gemtext Style line MUST include the following to their implementation of Gemtext's augmented BNF specification, before `text-line`:
 
 ```
-    gemtext-line     =/ style-line
+	gemtext-line     =/ style-line
 	style-line       = "~" *VCHAR
 ```
 
@@ -30,16 +30,16 @@ Clients implementing the reading of the Gemtext Style line MUST include the foll
 Below is an example of a Gemini Style Line, using Gemstyle vocabulary:
 
 ```
-~family:serif;light-back-color:#FB0;saturation:0.92;font-spacing:1.1;line-spacing:1.5;=>slant:italic
+	~family:serif;light-back-color:#FB0;saturation:0.92;font-spacing:1.1;line-spacing:1.5;=>slant:italic
 ```
 
 # Client requirements and recommendations
 
 Clients adopting Gemtext Style lines MUST provide users the option to disable its styling effects. This disabling feature SHOULD be available per-page, per-site, and globally. Clients SHOULD hide visibility of the Style line to the user by default.
 
-GUI clients that already implement per-domain theming (e.g. Lagrange, Geopard, GemiNaut) are RECOMMENDED to apply properties specified by the Gemtext Style line and algorithmically generate all others.
+GUI clients that already implement per-site theming (e.g. Lagrange, Geopard, GemiNaut) are RECOMMENDED to apply properties specified by the Gemtext Style line and algorithmically generate all others.
 
-Clients adopting Style lines for the purposes of reading Gemstyle vocabulary are RECOMMENDED to use a parser for their client that is semantically equivalent to the [Gemstyle reference parser](/gemstyle/gemstyle_parser.py). The tags, keys, and values of Gemstyle are outlined in the [Vocalbulary section of the Gemstyle specification](/gemstyle/gemstyle-specification.md).
+Clients adopting Style lines for the purposes of reading Gemstyle vocabulary are RECOMMENDED to use a parser for their client that is output-equivalent to the [Gemstyle reference parser](/gemstyle/gemstyle_parser.py). The tags, keys, and values of Gemstyle are outlined in the [Vocalbulary section of the Gemstyle specification](/gemstyle/gemstyle-specification.md).
 
 # Links
 
