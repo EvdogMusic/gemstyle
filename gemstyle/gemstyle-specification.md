@@ -34,7 +34,7 @@ The Gemstyle Style line consists of, in order:
 3. A key from the fixed vocabulary, including its terminal `:`
 4. A value from the key's fixed vocabulary
 
-Any amount of whitespace may appear between these four components or after the fourth component; parsers MUST ignore all whitespace. Best practice is to write a single space between each component. No functions, commas, semicolons, or curly brackets are permitted.
+Any amount of whitespace may appear between these four components or after the fourth component; parsers MUST ignore all whitespace. Best practice is to write a single space between each component, [as shown here](/gemstyle/examples/gemstyle-example.gmi.style). No functions, commas, semicolons, or curly brackets are permitted.
 
 Any Style line that begins with `~` but does not follow the above sequence is considered an invalid Style line and MUST be ignored by the parser.
 
