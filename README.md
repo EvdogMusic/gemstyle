@@ -30,7 +30,7 @@ Gemstyle is not:
 
 - a protocol extension. This is a community format extension proposal.
 - mandatory. Adoption is per-client, per-author, **opt-in on both sides**. A capsule with no style line is valid; a client that ignores style line, in whole or part, is compliant; a user that disables gemstyle will not have a broken page.
-- a subset of CSS. There are only 18 properties (excluding `version:`), 7 simple selectors and 2 levels of specificity (tagged/untagged). It has no media queries, @rules, conditionals, nesting, or id/class tags to differentiate instances of the same element: this is by design.
+- a subset of CSS. There are only 18 properties (excluding the version tag, `gemstyle:`), 7 simple selectors and 2 levels of specificity (tagged/untagged). It has no media queries, @rules, conditionals, nesting, or id/class tags to differentiate instances of the same element: this is by design.
 - a layout language. You can't position elements, set margins, define grids, rearrange elements based on screen width, etc. Some of the experimental keys approach it, but that's not what it's built for.
 
 Further questions are answered on the [FAQ page](/gemstyle/gemstyle-faq.md).
