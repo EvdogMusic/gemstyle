@@ -23,7 +23,7 @@ Clients implementing the reading of the Gemtext Style line MUST include the foll
 	style-line       = "~" *VCHAR
 ```
 
-`CRLF` is absent, meaning that any line beginning with a tilde (`~`) that is not the final line is not a `style-line`. No whitespace is permitted. Style lines are only recognized in normal mode. A line that begins with "```~" MUST NOT be read as a Style line.
+`CRLF` is absent, meaning that any line beginning with a tilde (`~`) that is not the final line is not a `style-line`. No whitespace is permitted. Style lines are only recognized in normal mode: a line that begins with "```~" MUST NOT be read as a Style line.
 
 ## Example
 
