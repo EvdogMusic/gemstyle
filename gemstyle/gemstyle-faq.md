@@ -55,6 +55,7 @@ or
 ~ light-back-color: #FFF
 ~ light-font-color: #FFF0
 ```
+If any author _actually_ does something like this, just go into your client's settings and disable author styling for their page/capsule. 
 
 ## I believe that Gemini shouldn't have author styling.
 Gemstyle isn't for you: it's for those who believe it should. Either use a client that ignores or hides Gemtext style lines, or disable it in a client that does.
