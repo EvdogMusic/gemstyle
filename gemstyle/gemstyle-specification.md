@@ -1,4 +1,4 @@
-Version 0.2.0
+Version 0.2.1
 
 This document is released under a [Creative Commons Attribution 4.0 International Licence](https://creativecommons.org/licenses/by/4.0/deed.en).
 
@@ -47,29 +47,29 @@ Any line that does not begin with `~` (including empty lines) is a Comment line 
 # Formal grammar
 
 ```
-    gemstyle-document = *(gemstyle-line CRLF) [gemstyle-line]
-    gemstyle-line    = style-line / comment-line
+	gemstyle-document = *(gemstyle-line CRLF) [gemstyle-line]
+	gemstyle-line    = style-line / comment-line
 
-    style-line       = "~" *WSP [tag *WSP] key ":" *WSP value *WSP
-    tag    			 = "###" / "##" / "#" / "=>" / ">" / "*"
-    key              = 1*(ALPHA / DIGIT / "-")
-    value            = 1*(ALPHA / DIGIT / "#" / "." / "-")
+	style-line       = "~" *WSP [tag *WSP] key ":" *WSP value *WSP
+	tag    			 = "###" / "##" / "#" / "=>" / ">" / "*"
+	key              = 1*(ALPHA / DIGIT / "-")
+	value            = 1*(ALPHA / DIGIT / "#" / "." / "-")
 
-    comment-line     = [ non-tilde *(WSP / VCHAR) ]
-    non-tilde        = WSP / %x21-7D / UTF8-2v / UTF8-3 / UTF8-4
+	comment-line     = [ non-tilde *(WSP / VCHAR) ]
+	non-tilde        = WSP / %x21-7D / UTF8-2v / UTF8-3 / UTF8-4
 
-    VCHAR            =/ UTF8-2v / UTF8-3 / UTF8-4
-    UTF8-2v          = %xC2 %xA0-BF UTF8-tail ; no C1 control set
-                        / %xC3-DF UTF8-tail
+	VCHAR            =/ UTF8-2v / UTF8-3 / UTF8-4
+	UTF8-2v          = %xC2 %xA0-BF UTF8-tail ; no C1 control set
+	                 / %xC3-DF UTF8-tail
 
-    ; ALPHA         from [STD68]
-    ; DIGIT         from [STD68]
-    ; CRLF          from [STD68]
-    ; WSP           from [STD68]
-    ; VCHAR         from [STD68]
-    ; UTF8-3        from [STD63]
-    ; UTF8-4        from [STD63]
-    ; UTF8-tail     from [STD63]
+	; ALPHA         from [STD68]
+	; DIGIT         from [STD68]
+	; CRLF          from [STD68]
+	; WSP           from [STD68]
+	; VCHAR         from [STD68]
+	; UTF8-3        from [STD63]
+	; UTF8-4        from [STD63]
+	; UTF8-tail     from [STD63]
 ```
 
 # Vocabulary
@@ -88,7 +88,7 @@ The set of recognised keys is closed and contains 19 entries: 12 standard, 6 exp
 
 ## Standard keys
 
-### Background colors
+### Background colors (light and dark)
 
 ```
 	~ light-back-color: #DDD
@@ -98,7 +98,7 @@ The set of recognised keys is closed and contains 19 entries: 12 standard, 6 exp
 - Value: any 3- or 4-digit hex code.
 - Does not accept tags; applies to entire page.
 
-### Font colors
+### Font colors (light and dark)
 
 ```
 	~ light-font-color: #124
@@ -244,7 +244,7 @@ The preformatted text tag is the exception: it always remains unstyled (always l
 
 # Example
 
-Below is a poor practice, but valid, example of a Gemstyle file:
+Below is a poor practice, but valid, example of a `.gmi.style` file:
 
 ```
 	~ family:serif
@@ -263,9 +263,24 @@ The client decides if, and how, to implement each key. For example:
 - A phone client MAY accept most keys but ignore direction, and choose to implement back-color and saturation together as a background gradient.
 - A desktop GUI client MAY implement all keys except for where user-set overrides exist.
 
-## Client requirements
+## Minification for Gemtext Style line
 
-Clients MAY choose to reject any given tag, key, or value that it not intend to implement. Any Style line that the client chooses to reject MUST be treated as an invalid Style line and ignored during parsing.
+A `.gmi.style` document is minified into a Gemtext Style line using the following steps:
+
+1. Split the document into individual lines.
+2. Keep only lines beginning with `~`. If no lines remaining, return an error.
+3. From each remaining line, strip the leading tilde (`~`) and all whitespace.
+4. Join the resulting strings with `;` and prepend a single `~` (e.g., `"~" + line_1 + ";" + ... + line_n-1 ";" + line_n`).
+
+This returns the following string, for use with a Gemtext Style line:
+
+```
+	~family:serif;light-back-color:#FB0;saturation:0.92;font-spacing:1.1;line-spacing:1.5;=>slant:italic
+```
+
+# Client requirements
+
+Clients MAY choose to reject any given tag, key, or value that it does not intend to implement. Any Style line that the client chooses to reject MUST be treated as an invalid Style line and ignored during parsing.
 
 # MIME type
 
@@ -283,7 +298,7 @@ Servers SHOULD serve `.gmi.style` files as text/gemstyle, but MAY serve them as 
 
 - [The Gemstyle guide](/README.md)
 - [The Gemstyle FAQ page](/gemstyle/gemstyle-faq.md)
-- [The Gemtext Style line specification](/gemstyle/gemstyle-specification.md)
+- [The Gemtext Style line specification](/gemtext-style-line-specification.md)
 - [A Gemstyle file example](/gemstyle/examples/gemstyle-example.gmi.style)
 - [A quick introduction to "gemtext" markup](https://geminiprotocol.net/docs/gemtext.gmi)
 - [Gemtext specification](https://geminiprotocol.net/docs/gemtext-specification.gmi)

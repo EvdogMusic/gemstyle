@@ -4,6 +4,8 @@ import sys
 def minify(text: str) -> str:
     """Minifies gemstyle to a single line to be more machine-readable. Removes comment lines."""
     lines = [l.removeprefix("~ ").strip() for l in text.strip().splitlines() if l.startswith("~")]
+    if not lines:
+        raise ValueError("No Style lines found in input")
     return "~" + ";".join(re.sub(r'\s+', '', l) for l in lines)
 
 TAGS = re.compile(r'^(###|##|#|=>|>|\*)')

@@ -4,7 +4,7 @@ This document is released under a [Creative Commons Attribution 4.0 Internationa
 
 This document specifies the **Style Line**, a community extension to the Gemini hypertext format, aka **"gemtext"** (`.gmi`). The Gemtext Style line is not a protocol extension, nor is it a part of the official `.gmi` file format specification. It is a file format extension that is opt-in at the client and author level.
 
-The Gemtext Style line facilitates the expression of styling suggestions that clients may honour in whole, in part, or not at all. Clients may read the Style line to utilise the full set of styling suggestions, to utilise a subset, or simply to hide it from the user. Are all compliant: rendering remains under the exclusive control of the client. Clients that do not read the Style line will instead read it as a Text line.
+The Gemtext Style line facilitates the expression of styling suggestions that clients may honour in whole, in part, or not at all. Clients may read the Style line to utilise the full set of styling suggestions, to utilise a subset, or simply to hide it from the user. All are compliant: rendering remains under the exclusive control of the client. Clients that do not read the Style line will instead read it as a Text line.
 
 The Gemtext Style line is designed for the purposes of facilitating **Gemstyle** vocabulary, but may be used for any other purpose for which it is suitable. [The specification file for the Gemstyle file format can be found here](/gemstyle/gemstyle-specification.md).
 
@@ -37,9 +37,9 @@ Below is an example of a Gemini Style Line, using Gemstyle vocabulary:
 
 Clients adopting Gemtext Style lines MUST provide users the option to disable its styling effects. This disabling feature SHOULD be available per-page, per-site, and globally. Clients SHOULD hide visibility of the Style line to the user by default.
 
-GUI clients that already implement per-site theming (e.g. Lagrange, Geopard, GemiNaut) are RECOMMENDED to apply properties specified by the Gemtext Style line and algorithmically generate all others.
+GUI clients that already implement per-domain theming (e.g. Lagrange, Geopard, GemiNaut) are RECOMMENDED to apply properties specified by the Gemtext Style line and algorithmically generate all others.
 
-Clients adopting Style lines for the purposes of reading Gemstyle vocabulary are RECOMMENDED to use a parser for their client that is output-equivalent to the [Gemstyle reference parser](/gemstyle/gemstyle_parser.py). The tags, keys, and values of Gemstyle are outlined in the [Vocalbulary section of the Gemstyle specification](/gemstyle/gemstyle-specification.md).
+Clients adopting Style lines for the purposes of reading Gemstyle vocabulary are RECOMMENDED to use a parser for their client that is semantically equivalent to the [Gemstyle reference parser](/gemstyle/gemstyle_parser.py). The tags, keys, and values of Gemstyle are outlined in the [Vocabulary section of the Gemstyle specification](/gemstyle/gemstyle-specification.md).
 
 # Links
 
