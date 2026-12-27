@@ -63,6 +63,10 @@ a {
   font-style: italic;
 }
 
+ul, li {
+  text-align: left;
+}
+
 pre {
   /* preformatted blocks remain unstyled */
   background-color: #CEF;

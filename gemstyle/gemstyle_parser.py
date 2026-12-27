@@ -29,13 +29,14 @@ RULES = {
     "scroll-behavior": ("enum", set(), {"none", "smooth"}),
     "load-effect": ("enum", set(), {"none", "fade-in", "slide-up"}),
     "scroll-snap": ("enum", set(), {"none", "proximity"}),
-    "sticky": ("enum", set(), {"none", "last-heading", "all-headers"}),
+    "sticky": ("enum", set(), {"none", "last-heading", "all-headings"}),
     "collapsible": ("enum", {"#", "##", "###"}, {"none", "passive", "active"}),
 }
 
 def is_minified(text: str) -> bool:
     """Checks if the input gemstyle has been minified"""
-    return text.strip().startswith("~") and ";" in text
+    text = text.strip()
+    return text.startswith("~") and ";" in text and " " not in text and "\n" not in text
 
 def parse_gemstyle_file(filepath: str) -> dict[str, dict[str, str | float]]:
     """Reads a .gmi.style file and returns a nested dict: {tag: {key: value}}"""

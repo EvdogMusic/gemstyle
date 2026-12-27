@@ -3,7 +3,7 @@ import sys
 
 def minify(text: str) -> str:
     """Minifies gemstyle to a single line to be more machine-readable. Removes comment lines."""
-    lines = [l.removeprefix("~ ").strip() for l in text.strip().splitlines() if l.startswith("~")]
+    lines = [l.removeprefix("~").strip() for l in text.strip().splitlines() if l.startswith("~")]
     if not lines:
         raise ValueError("No Style lines found in input")
     return "~" + ";".join(re.sub(r'\s+', '', l) for l in lines)
@@ -30,7 +30,7 @@ def main():
     """Takes user prompt to minify/unminify a gemstyle file"""
     if len(sys.argv) < 3:
         # Error if user didn't put enough arguments
-        print("Usage: python3 gemstyle_minify-unminify.py [minify|unminify] <input.gmi.style> [output.gmi.style]", file=sys.stderr)
+        print("Usage: python3 gemstyle_minifyunminify.py [minify|unminify] <input.gmi.style> [output.gmi.style]", file=sys.stderr)
         sys.exit(1)
 
     mode, input_path = sys.argv[1], sys.argv[2]
