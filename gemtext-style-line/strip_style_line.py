@@ -24,7 +24,7 @@ def strip_style_line(gemtext: str) -> str:
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python style_strip_line.py <file.gmi>", file=sys.stderr)
+        print("Usage: python strip_style_line.py <file.gmi>", file=sys.stderr)
         sys.exit(1)
 
     with open(sys.argv[1], encoding="utf-8") as gem:
