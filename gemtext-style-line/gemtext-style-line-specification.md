@@ -4,7 +4,7 @@ This document is released under a [Creative Commons Attribution 4.0 Internationa
 
 This document specifies the **Style Line**, a community extension to the Gemini hypertext format, aka **"gemtext"** (`.gmi`). The Gemtext Style line is not a protocol extension, nor is it a part of the official `.gmi` file format specification. It is a file format extension that is opt-in at the client and author level.
 
-The Gemtext Style line facilitates the expression of styling suggestions that clients may honour in whole, in part, or not at all. Clients may read the Style line to utilise the full set of styling suggestions, to utilise a subset, or simply to hide it from the user. All are compliant: rendering remains under the exclusive control of the client. Clients that do not read the Style line will instead read it as a Text line.
+The Gemtext Style line facilitates the expression of styling suggestions that clients may honour in whole, in part, or not at all. Clients may read the Style line to utilise the full set of styling suggestions, to utilise a subset, or simply [to hide it from the user](/gemtext-style-line/strip_style_line.py). All are compliant: rendering remains under the exclusive control of the client. Clients that do not read the Style line will instead read it as a Text line.
 
 The Gemtext Style line is designed for the purposes of facilitating **Gemstyle** vocabulary, but may be used for any other purpose for which it is suitable. [The specification file for the Gemstyle file format can be found here](/gemstyle/gemstyle-specification.md).
 

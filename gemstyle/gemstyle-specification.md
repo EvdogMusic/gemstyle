@@ -1,4 +1,4 @@
-Version 0.2.1
+Version 0.2.2
 
 This document is released under a [Creative Commons Attribution 4.0 International Licence](https://creativecommons.org/licenses/by/4.0/deed.en).
 
@@ -298,7 +298,7 @@ Servers SHOULD serve `.gmi.style` files as text/gemstyle, but MAY serve them as 
 
 - [The Gemstyle guide](/README.md)
 - [The Gemstyle FAQ page](/gemstyle/gemstyle-faq.md)
-- [The Gemtext Style line specification](/gemtext-style-line-specification.md)
+- [The Gemtext Style line specification](/gemtext-style-line/gemtext-style-line-specification.md)
 - [A Gemstyle file example](/gemstyle/examples/gemstyle-example.gmi.style)
 - [A quick introduction to "gemtext" markup](https://geminiprotocol.net/docs/gemtext.gmi)
 - [Gemtext specification](https://geminiprotocol.net/docs/gemtext-specification.gmi)

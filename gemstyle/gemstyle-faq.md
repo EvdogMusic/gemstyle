@@ -68,7 +68,7 @@ Here are my recommendations:
 ## Links
 
 - [The Gemstyle guide](/README.md)
-- [The Gemtext Style line specification](/gemtext-style-line-specification.md)
+- [The Gemtext Style line specification](/gemtext-style-line/gemtext-style-line-specification.md)
 - [The Gemstyle specification](/gemstyle/gemstyle-specification.md)
 - [A Gemstyle file example](/gemstyle/examples/gemstyle-example.gmi.style)
 - [A quick introduction to "gemtext" markup](https://geminiprotocol.net/docs/gemtext.gmi)

@@ -81,7 +81,7 @@ This minifies to a Gemtext Style line:
 
 which is then placed as the FINAL line of the `.gmi` file. No whitespace is permitted in the Gemtext Style line.
 
-In only 100 bytes, this line asks clients: _"please render this page in a serif face, with a warm orange colour background and a slightly desaturated palette, with a comfortable font spacing, and generous line spacing, and make links italicised"_. It's fully up to the client to decide if, and how, to implement these requests. Not recognising it at all means the line will show as plaintext, but clients that don't wish to use the Style line may choose to implement recognition simply for the purpose of hiding it from view of the user.
+In only 100 bytes, this line asks clients: _"please render this page in a serif face, with a warm orange colour background and a slightly desaturated palette, with a comfortable font spacing, and generous line spacing, and make links italicised"_. It's fully up to the client to decide if, and how, to implement these requests. Not recognising it at all means the line will show as plaintext, but clients that don't wish to use the Style line may choose to [implement recognition simply for the purpose of hiding it from view of the user](/gemtext-style-line/strip_style_line.py).
 
 # The vocabulary
 
@@ -142,7 +142,7 @@ Gemtext style lines take effect when adopted by both an author and a client:
 
 # Links
 
-- [The Gemtext Style line specification](/gemtext-style-line-specification.md)
+- [The Gemtext Style line specification](/gemtext-style-line/gemtext-style-line-specification.md)
 - [The Gemstyle specification](/gemstyle/gemstyle-specification.md)
 - [The Gemstyle FAQ page](/gemstyle/gemstyle-faq.md)
 - [A Gemstyle file example](/gemstyle/examples/gemstyle-example.gmi.style)
