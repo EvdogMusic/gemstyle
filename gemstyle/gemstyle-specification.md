@@ -278,9 +278,11 @@ This returns the following string, for use with a Gemtext Style line:
 	~family:serif;light-back-color:#FB0;saturation:0.92;font-spacing:1.1;line-spacing:1.5;=>slant:italic
 ```
 
-# Client requirements
+# Client requirements and recommendations
 
 Clients MAY choose to reject any given tag, key, or value that it does not intend to implement. Any Style line that the client chooses to reject MUST be treated as an invalid Style line and ignored during parsing.
+
+Clients that implement any colour related key (`*-color:` or `saturation:`) SHOULD follow [WCAG colour guidelines](https://www.w3.org/TR/WCAG21/#distinguishable) to determine what contrast ratios and alpha transparency levels are harmful to user accessibility, and MUST automatically ignore any such harmful stylehints before they reach the user.
 
 # MIME type
 
