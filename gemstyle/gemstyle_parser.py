@@ -38,20 +38,13 @@ def is_minified(text: str) -> bool:
     text = text.strip()
     return text.startswith("~") and ";" in text and " " not in text and "\n" not in text
 
-def parse_gemstyle_file(filepath: str) -> dict[str, dict[str, str | float]]:
-    """Reads a .gmi.style file and returns a nested dict: {tag: {key: value}}"""
+def parse_gemstyle_str(text: str) -> dict[str, dict[str, str | float]]:
+    """Reads a .gmi.style string, or minified style line, and returns a nested dict: {tag: {key: value}}"""
     result: dict[str, dict[str, str | float]] = {"default": {}}
-
-    try:
-        # Rejects >8kB files. Real files won't be >2kB; buffer for future-proofing.
-        if path.getsize(filepath) > MAX_BYTES:
-            print("File larger than 8kB. Are you sure you selected a gemstyle file?", file=sys.stderr)
-            return result
-        # To check if it's minified
-        with open(filepath, encoding="utf-8", errors="replace") as input_file:
-            text = input_file.read()
-    except OSError:
-        print(f"Can't read {filepath}", file=sys.stderr)
+    
+    # Rejects >8kB strings. Real files won't be >2kB; buffer for future-proofing.
+    if len(text.encode("utf-8", errors="replace")) > MAX_BYTES:
+        print("Input larger than 8kB. Are you sure this is valid gemstyle?", file=sys.stderr)
         return result
 
     if is_minified(text):
@@ -90,8 +83,7 @@ def parse_gemstyle_file(filepath: str) -> dict[str, dict[str, str | float]]:
                 num = float(val)
                 if not (constraint[0] <= num <= constraint[1]):
                     continue
-                num = round(num, 2)
-                parsed_val = num
+                parsed_val = round(num, 2)
             except ValueError:
                 continue
         elif kind == "enum" and val in constraint:
@@ -104,6 +96,23 @@ def parse_gemstyle_file(filepath: str) -> dict[str, dict[str, str | float]]:
         result.setdefault(tag, {})[key] = parsed_val
 
     return result
+
+def parse_gemstyle_file(filepath: str) -> dict[str, dict[str, str | float]]:
+    """Reads a .gmi.style file and returns a nested dict: {tag: {key: value}}"""
+    result: dict[str, dict[str, str | float]] = {"default": {}}
+    
+    try:
+        # Rejects >8kB files. Real files won't be >2kB; buffer for future-proofing.
+        if path.getsize(filepath) > MAX_BYTES:
+            print("File larger than 8kB. Are you sure you selected a gemstyle file?", file=sys.stderr)
+            return result
+        with open(filepath, encoding="utf-8", errors="replace") as input_file:
+            text = input_file.read()
+    except OSError:
+        print(f"Can't read {filepath}", file=sys.stderr)
+        return result
+
+    return parse_gemstyle_str(text)
 
 if __name__ == "__main__":
     # Error message if user forgets to input a gemstyle file
