@@ -1,4 +1,4 @@
-Version 0.2.2
+Version 0.2.3
 
 This document is released under a [Creative Commons Attribution 4.0 International Licence](https://creativecommons.org/licenses/by/4.0/deed.en).
 

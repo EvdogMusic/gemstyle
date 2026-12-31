@@ -1,3 +1,5 @@
+Version 0.2.3
+
 # Introduction
 
 There's currently no common way to style a gemtext (`.gmi`) document. The developers of gemtext have explicitly expressed that styling will never be added to the `.gmi` file format:

@@ -1,8 +1,9 @@
 from gemstyle_minifyunminify import unminify
-from os import path
+from strip_style_line import split_style_line
 from re import fullmatch
-import sys
+from os import path
 from json import dumps
+import sys
 
 MAX_BYTES = 8192
 TAGS = ("###", "##", "#", "=>", ">", "*")
@@ -36,7 +37,11 @@ RULES = {
 def is_minified(text: str) -> bool:
     """Checks if the input gemstyle has been minified"""
     text = text.strip()
-    return text.startswith("~") and ";" in text and " " not in text and "\n" not in text
+    return (
+        text.startswith("~")
+        and ";" in text
+        and not any(ch.isspace() for ch in text)
+    )
 
 def parse_gemstyle_str(text: str) -> dict[str, dict[str, str | float]]:
     """Reads a .gmi.style string, or minified style line, and returns a nested dict: {tag: {key: value}}"""
@@ -97,6 +102,14 @@ def parse_gemstyle_str(text: str) -> dict[str, dict[str, str | float]]:
 
     return result
 
+def extract_style_line(gemtext: str) -> tuple[str, dict[str, dict[str, str | float]]]:
+    """Extracts and parses a Style line from a .gmi string, returning (unstyled_gemtext, styles)."""
+    unstyled_gemtext, style_line = split_style_line(gemtext)
+    if not style_line:
+        return unstyled_gemtext, {"default": {}}
+        
+    return unstyled_gemtext, parse_gemstyle_str(style_line)
+
 def parse_gemstyle_file(filepath: str) -> dict[str, dict[str, str | float]]:
     """Reads a .gmi.style file and returns a nested dict: {tag: {key: value}}"""
     result: dict[str, dict[str, str | float]] = {"default": {}}
@@ -113,6 +126,17 @@ def parse_gemstyle_file(filepath: str) -> dict[str, dict[str, str | float]]:
         return result
 
     return parse_gemstyle_str(text)
+
+def parse_gemtext_file(filepath: str) -> tuple[str, dict[str, dict[str, str | float]]]:
+    """Reads a .gmi file and returns (unstyled_gemtext, styles)"""
+    try:
+        with open(filepath, encoding="utf-8", errors="replace") as input_file:
+            text = input_file.read()
+    except OSError:
+        print(f"Can't read {filepath}", file=sys.stderr)
+        return result
+    
+    return extract_style_line(gemtext)
 
 if __name__ == "__main__":
     # Error message if user forgets to input a gemstyle file
